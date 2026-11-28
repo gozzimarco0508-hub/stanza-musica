@@ -829,6 +829,45 @@ footer {
   .hi-fi-faceplate,.hi-fi-music-faceplate { padding:7px; }
 }
 
+
+
+/* SOS: quarta tessera, visibile solo su smartphone */
+.sos-category-tile { display: none; }
+.sos-category-tile .sos-icon {
+  display:flex; align-items:center; justify-content:center;
+  width: min(100%, 125px); aspect-ratio:1 / 1; margin:0 auto 8px;
+  border:3px solid #ffd5d5; border-radius:50%;
+  color:#fff; background:linear-gradient(145deg,#ed3030,#9f0808);
+  box-shadow:0 3px 16px #0008, inset 0 0 0 2px #8e0808;
+  font:900 clamp(24px, 7vw, 36px) Arial,sans-serif; letter-spacing:1px;
+}
+.sos-category-tile:hover .sos-icon { background:linear-gradient(145deg,#ff4545,#b20f0f); }
+.sos-category-tile:focus-visible,.sos-modal button:focus-visible,.sos-modal input:focus-visible { outline:3px solid #f5dfa0; outline-offset:3px; }
+@media (max-width:600px) {
+  .sos-category-tile { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; cursor:pointer; }
+  .sos-category-tile .sos-icon { width:min(100%,125px); }
+  .sos-card { padding:16px; }
+}
+.sos-modal[hidden] { display:none !important; }
+.sos-modal { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px; background:#000b; font-family:Arial,sans-serif; }
+.sos-card { width:min(100%,480px); max-height:90vh; overflow:auto; padding:20px; border:2px solid #d8b66c; border-radius:12px; color:#f5f0e6; background:#15130f; box-shadow:0 15px 50px #000b; }
+.sos-card h2 { margin:0 0 8px; color:#f5dfa0; font-size:25px; }
+.sos-intro { margin:0 0 16px; color:#c8bdab; font-size:13px; line-height:1.5; }
+.sos-contact { margin:12px 0; padding:12px; border:1px solid #554326; border-radius:8px; background:#0d0c0a; }
+.sos-contact label { display:block; margin-bottom:6px; color:#e9d6a8; font-size:13px; }
+.sos-contact input { width:100%; padding:10px; border:1px solid #6e562d; border-radius:5px; color:#fff; background:#201c15; font-size:16px; }
+.sos-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; }
+.sos-actions button,.sos-footer button { flex:1 1 130px; padding:10px; border:1px solid #8d713b; border-radius:6px; color:#f5dfa0; background:#292113; font-weight:bold; cursor:pointer; }
+.sos-actions .sos-call { color:#fff; border-color:#287b45; background:#176b36; }
+.sos-footer { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.sos-footer .sos-emergency { color:#fff; border-color:#f3a0a0; background:#a30f0f; }
+.sos-footer .sos-close { color:#eee; border-color:#666; background:#333; }
+.sos-note { margin:14px 0 0; color:#b9ae9b; font-size:11px; line-height:1.5; }
+@media (max-width:600px) {
+ .sos-launch { top:8px; right:8px; padding:8px 10px; font-size:12px; }
+ .sos-card { padding:16px; }
+}
+
 </style>
 
 <style id="equalizzatore-tricolore-fix">
@@ -881,6 +920,112 @@ footer {
 </head>
 
 <body>
+
+<div class="sos-modal" id="sos-modal" hidden>
+  <section class="sos-card" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+    <h2 id="sos-title">SOS — Chiedi aiuto</h2>
+    <p class="sos-intro">Inserisci e salva i tuoi contatti personali. Per ogni contatto puoi chiamare oppure preparare un SMS con la tua posizione.</p>
+    <div id="sos-contacts">
+      <div class="sos-contact" data-contact="0">
+        <label for="sos-name-0">Contatto 1 — nome</label><input id="sos-name-0" class="sos-name" type="text" maxlength="50" placeholder="Es. Paola" autocomplete="name">
+        <label for="sos-phone-0" style="margin-top:8px">Numero di telefono</label><input id="sos-phone-0" class="sos-phone" type="tel" inputmode="tel" placeholder="+39…" autocomplete="tel">
+        <div class="sos-actions"><button type="button" class="sos-call">📞 Chiama</button><button type="button" class="sos-location">📍 Invia posizione</button></div>
+      </div>
+      <div class="sos-contact" data-contact="1">
+        <label for="sos-name-1">Contatto 2 — nome</label><input id="sos-name-1" class="sos-name" type="text" maxlength="50" placeholder="Es. Alessandro" autocomplete="name">
+        <label for="sos-phone-1" style="margin-top:8px">Numero di telefono</label><input id="sos-phone-1" class="sos-phone" type="tel" inputmode="tel" placeholder="+39…" autocomplete="tel">
+        <div class="sos-actions"><button type="button" class="sos-call">📞 Chiama</button><button type="button" class="sos-location">📍 Invia posizione</button></div>
+      </div>
+      <div class="sos-contact" data-contact="2">
+        <label for="sos-name-2">Contatto 3 — nome</label><input id="sos-name-2" class="sos-name" type="text" maxlength="50" placeholder="Es. Edoardo" autocomplete="name">
+        <label for="sos-phone-2" style="margin-top:8px">Numero di telefono</label><input id="sos-phone-2" class="sos-phone" type="tel" inputmode="tel" placeholder="+39…" autocomplete="tel">
+        <div class="sos-actions"><button type="button" class="sos-call">📞 Chiama</button><button type="button" class="sos-location">📍 Invia posizione</button></div>
+      </div>
+    </div>
+    <div class="sos-footer"><button type="button" id="sos-save">💾 Salva contatti</button><button type="button" id="sos-112" class="sos-emergency">📞 Chiama 112</button><button type="button" id="sos-close" class="sos-close">Chiudi</button></div>
+    <p class="sos-note">I contatti vengono salvati solo in questo browser sul dispositivo. La posizione richiede il consenso e può funzionare solo tramite HTTPS. Il messaggio si apre già preparato: controllalo e premi Invia. Il sito non invia SMS automaticamente e non sostituisce i servizi di emergenza.</p>
+  </section>
+</div>
+<script>
+(function(){
+  const modal=document.getElementById('sos-modal');
+  const closeBtn=document.getElementById('sos-close');
+  const saveBtn=document.getElementById('sos-save');
+  const storageKey='stanzaMusicaSosContactsV1';
+  const rows=Array.from(document.querySelectorAll('.sos-contact'));
+  function phoneFor(row){return row.querySelector('.sos-phone').value.trim();}
+  function loadContacts(){
+    try {
+      const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
+      rows.forEach((row,i)=>{if(saved[i]){row.querySelector('.sos-name').value=saved[i].name||'';row.querySelector('.sos-phone').value=saved[i].phone||'';}});
+    } catch(e) { /* se lo spazio locale non è disponibile, i campi restano utilizzabili */ }
+  }
+  function saveContacts(showMessage){
+    const contacts=rows.map(row=>({name:row.querySelector('.sos-name').value.trim(),phone:phoneFor(row)}));
+    try { localStorage.setItem(storageKey,JSON.stringify(contacts)); if(showMessage) alert('Contatti salvati su questo dispositivo.'); }
+    catch(e) { if(showMessage) alert('Non è stato possibile salvare i contatti in questo browser. Puoi comunque usarli finché la pagina resta aperta.'); }
+  }
+  function validPhone(phone){return phone && /^[+0-9() .-]{5,25}$/.test(phone);}
+  function smsUrl(phone,message){return 'sms:'+phone.replace(/[^+0-9]/g,'')+'?body='+encodeURIComponent(message);}
+  function sendLocation(row){
+    const phone=phoneFor(row);
+    if(!validPhone(phone)){alert('Inserisci prima un numero di telefono valido per questo contatto.');return;}
+    if(!navigator.geolocation){alert('Questo dispositivo/browser non permette di rilevare la posizione.');return;}
+    saveContacts(false);
+    if(!window.isSecureContext){alert('Per rilevare la posizione, apri la pagina del sito tramite HTTPS.');return;}
+    const button=row.querySelector('.sos-location');
+    const original=button.textContent;
+    const isPhone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    // Apriamo la scheda dal gesto dell'utente: così Firefox è meno propenso a bloccarla.
+    let mapWindow=null;
+    if(!isPhone){try{mapWindow=window.open('about:blank','_blank');}catch(e){mapWindow=null;}}
+    button.disabled=true; button.textContent='Rilevo la posizione…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      button.disabled=false;button.textContent=original;
+      const lat=pos.coords.latitude.toFixed(6),lon=pos.coords.longitude.toFixed(6);
+      const link='https://maps.google.com/?q='+lat+','+lon;
+      const name=row.querySelector('.sos-name').value.trim();
+      const message='Ho bisogno di aiuto. La mia posizione: '+link+(name?' — messaggio per '+name:'');
+      if(isPhone){
+        window.location.href=smsUrl(phone,message);
+      }else if(mapWindow&&!mapWindow.closed){
+        mapWindow.location.href=link;
+        alert('Posizione rilevata. Ho aperto Google Maps in una nuova scheda. Per inviare un SMS con questa posizione, usa il telefono.');
+      }else{
+        alert('Posizione rilevata. Copia questo collegamento e aprilo nel browser:\n'+link+'\nPer inviare un SMS con questa posizione, usa il telefono.');
+      }
+    },function(err){
+      button.disabled=false;button.textContent=original;
+      if(mapWindow&&!mapWindow.closed)mapWindow.close();
+      let msg='Non riesco a ottenere la posizione.';
+      if(err.code===1)msg='Hai negato il permesso di usare la posizione. Abilitalo nelle impostazioni del browser.';
+      else if(err.code===2)msg='La posizione non è disponibile in questo momento.';
+      else if(err.code===3)msg='La richiesta della posizione è scaduta. Riprova.';
+      alert(msg+' Puoi comunque usare il pulsante Chiama.');
+    },{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+  }
+  // Il pulsante SOS si trova più avanti nella pagina: usiamo un listener delegato.
+  document.addEventListener('click',function(e){
+    const trigger=e.target.closest('#sos-open');
+    if(trigger){modal.hidden=false;}
+  });
+  closeBtn.addEventListener('click',function(){modal.hidden=true;});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)modal.hidden=true;});
+  saveBtn.addEventListener('click',function(){saveContacts(true);});
+  rows.forEach(function(row){
+    row.querySelector('.sos-call').addEventListener('click',function(){
+      const phone=phoneFor(row);
+      if(!validPhone(phone)){alert('Inserisci prima un numero di telefono valido per questo contatto.');return;}
+      saveContacts(false); window.location.href='tel:'+phone.replace(/[^+0-9]/g,'');
+    });
+    row.querySelector('.sos-location').addEventListener('click',function(){sendLocation(row);});
+  });
+  document.getElementById('sos-112').addEventListener('click',function(){window.location.href='tel:112';});
+  loadContacts();
+})();
+</script>
+
 <div class="page">
   <div class="outer-frame">
     <div class="inner-frame">
@@ -949,6 +1094,11 @@ footer {
   <button type="button" class="music-category" data-category="classic" aria-pressed="false">
     <img src="https://gozzimarco0508-hub.github.io/stanza-musica/musica-70-80-90.png" alt="">
     <p>Musica 70-80-90</p>
+  </button>
+
+  <button type="button" class="music-category sos-category-tile" id="sos-open" aria-haspopup="dialog" aria-controls="sos-modal" aria-label="Apri il pannello SOS">
+    <span class="sos-icon" aria-hidden="true">SOS</span>
+    <p>Chiedi aiuto</p>
   </button>
 
 </div>
@@ -1898,6 +2048,8 @@ const radioStations = [
 ];
 let radioHlsInstance = null;
 let activeRadioIndex = -1;
+let radioConnectTimer = null;
+function clearRadioConnectTimer(){ if(radioConnectTimer){ clearTimeout(radioConnectTimer); radioConnectTimer=null; } }
 const hiFiUnit = document.querySelector('.hi-fi-unit');
 const radioNameDisplay = document.getElementById('radio-current-name');
 const radioStateDisplay = document.getElementById('radio-current-state');
@@ -1913,6 +2065,7 @@ function markRadioState(isPlaying, message) {
 function playRadioStation(index) {
   if (index < 0 || index >= radioStations.length) return;
   activeRadioIndex = index;
+  clearRadioConnectTimer();
   const station = radioStations[index];
   currentSong = -1; currentQueueId = null; playbackContext = 'radio';
   shuffleMode = false; resetShuffleBag(); updateShuffleButton();
@@ -1925,24 +2078,47 @@ function playRadioStation(index) {
   now.textContent = 'Radio in diretta · ' + station.name;
   status.textContent = 'Connessione a ' + station.name + '…';
   markRadioState(false, 'CONNESSIONE IN CORSO');
+  radioConnectTimer=setTimeout(() => {
+    if(activeRadioIndex===index && !audio.paused && audio.readyState<2){
+      markRadioState(false, 'STREAM LENTO O NON DISPONIBILE');
+      status.innerHTML = station.name === 'RTL 102.5'
+        ? 'La diretta RTL non risponde in questo momento. <a href="https://play.rtl.it/live/1/fm/" target="_blank" rel="noopener noreferrer">Apri la diretta ufficiale di RTL 102.5</a>.'
+        : 'La radio non ha iniziato a riprodursi. Prova di nuovo o scegli un’altra stazione.';
+    }
+  },12000);
   if (/\.m3u8(?:$|\?)/i.test(station.url) && window.Hls && Hls.isSupported()) {
     radioHlsInstance = new Hls(); radioHlsInstance.loadSource(station.url); radioHlsInstance.attachMedia(audio);
     radioHlsInstance.on(Hls.Events.MANIFEST_PARSED, () => audio.play().then(() => {
-      markRadioState(true, 'IN DIRETTA · WEB RADIO'); status.textContent = 'Stai ascoltando ' + station.name + '.';
-    }).catch(() => markRadioState(false, 'PREMI PLAY PER ASCOLTARE')));
+      clearRadioConnectTimer(); markRadioState(true, 'IN DIRETTA · WEB RADIO'); status.textContent = 'Stai ascoltando ' + station.name + '.';
+    }).catch(() => {clearRadioConnectTimer(); markRadioState(false, 'PREMI PLAY PER ASCOLTARE');}));
     radioHlsInstance.on(Hls.Events.ERROR, (_event, data) => { if (data && data.fatal) { markRadioState(false, 'STREAM NON DISPONIBILE'); status.textContent = 'Lo streaming di ' + station.name + ' non risponde. Prova un’altra stazione.'; } });
   } else {
     audio.src = station.url; audio.load();
-    audio.play().then(() => { markRadioState(true, 'IN DIRETTA · WEB RADIO'); status.textContent = 'Stai ascoltando ' + station.name + '.'; })
-      .catch(() => { markRadioState(false, 'PREMI PLAY PER ASCOLTARE'); status.textContent = 'Se la radio non parte da sola, premi Play nel lettore audio.'; });
+    audio.play().then(() => { clearRadioConnectTimer(); markRadioState(true, 'IN DIRETTA · WEB RADIO'); status.textContent = 'Stai ascoltando ' + station.name + '.'; })
+      .catch(() => {
+        markRadioState(false, 'STREAM IN ATTESA');
+        status.innerHTML = station.name === 'RTL 102.5'
+          ? 'La diretta potrebbe impiegare più tempo. Se non parte, <a href="https://play.rtl.it/live/1/fm/" target="_blank" rel="noopener noreferrer">prova il sito ufficiale di RTL 102.5</a>.'
+          : 'Se la radio non parte, premi Play nel lettore audio o scegli un’altra stazione.';
+      });
   }
   renderPlaylist(); renderPersonalPlaylist();
 }
 document.querySelectorAll('.radio-station').forEach(button => button.addEventListener('click', () => playRadioStation(Number(button.dataset.radio))));
 radioVolume.addEventListener('input', () => { audio.volume = Number(radioVolume.value) / 100; radioVolumeLabel.textContent = radioVolume.value + '%'; });
 audio.volume = Number(radioVolume.value) / 100;
+audio.addEventListener('playing', clearRadioConnectTimer);
+audio.addEventListener('error', () => {
+  if(activeRadioIndex>=0){
+    clearRadioConnectTimer(); markRadioState(false,'STREAM NON DISPONIBILE');
+    const station=radioStations[activeRadioIndex];
+    status.innerHTML = station && station.name === 'RTL 102.5'
+      ? 'Lo streaming integrato di RTL non risponde. <a href="https://play.rtl.it/live/1/fm/" target="_blank" rel="noopener noreferrer">Ascolta la diretta ufficiale di RTL 102.5</a>.'
+      : 'Lo streaming della radio non risponde. Prova un’altra stazione.';
+  }
+});
 document.getElementById('radio-stop').addEventListener('click', () => {
-  stopRadioHls(); audio.pause(); audio.removeAttribute('src'); audio.load(); activeRadioIndex = -1;
+  clearRadioConnectTimer(); stopRadioHls(); audio.pause(); audio.removeAttribute('src'); audio.load(); activeRadioIndex = -1;
   document.querySelectorAll('.radio-station').forEach(button => button.classList.remove('active'));
   markRadioState(false, 'RADIO FERMATA'); radioNameDisplay.textContent = 'Scegli una radio'; now.textContent = 'Scegli un brano dalla lista'; status.textContent = 'Radio fermata. Puoi scegliere un brano MP3.';
   playbackContext = 'songs'; currentSong = -1; currentQueueId = null; renderPlaylist(); renderPersonalPlaylist();
